@@ -1,0 +1,7 @@
+Method (reproducible):
+1. Open the interactive 'Daily revenue' chart page in a browser.
+2. For each date button D01..D12, click it (or hover its point). The label under the chart shows the exact whole-dollar value, e.g. 'D01 - USD 88153'.
+3. Record the 12 values and the Assignment ID shown under the chart title.
+4. Write report.json as {"assignment": <ID>, "values": {"D01": int, ...}}.
+Agent version: drive a headless browser (Playwright), open the chart URL with the session credentials kept outside the repo, click each date button, read the value label text, strip non-digits, and dump JSON.
+Values were checked against the plotted line shape (axis ticks 0-100k).
